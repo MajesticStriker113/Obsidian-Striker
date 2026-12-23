@@ -1,26 +1,3 @@
-body {
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--checkbox-radius: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
-}
-
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
-	display: none;
-}
-
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
-}
-
 .menu {
 	padding: var(--size-2-1);
 }
@@ -31,4 +8,294 @@ svg * {
 
 .menu-separator {
 	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+}
+
+body {
+  --font-interface-theme: Avenir, "Avenir Next", "Helvetica Neue", sans-serif;
+  --font-text-theme: Avenir, "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+/* Neutral palettes. Leave accent colors to the Obsidian appearance setting. */
+.theme-dark {
+  --color-base-00: #000000;
+  --color-base-05: #080808;
+  --color-base-10: #141414;
+  --color-base-20: #202020;
+  --color-base-25: #292929;
+  --color-base-30: #363636;
+  --color-base-35: #414141;
+  --color-base-40: #505050;
+  --color-base-50: #707070;
+  --color-base-60: #929292;
+  --color-base-70: #adadad;
+  --color-base-100: #ffffff;
+  --background-primary: #000000;
+  --background-secondary: #0c0c0c;
+  --text-highlight-bg: #333333;
+}
+
+.theme-light {
+  --color-base-00: #ffffff;
+  --color-base-05: #fafafa;
+  --color-base-10: #f2f2f2;
+  --color-base-20: #e7e7e7;
+  --color-base-25: #dddddd;
+  --color-base-30: #d0d0d0;
+  --color-base-35: #bfbfbf;
+  --color-base-40: #adadad;
+  --color-base-50: #888888;
+  --color-base-60: #666666;
+  --color-base-70: #444444;
+  --color-base-100: #000000;
+  --background-primary: #ffffff;
+  --background-secondary: #f2f2f2;
+  --text-highlight-bg: #dedede;
+}
+
+.theme-dark,
+.theme-light {
+  --color-red: var(--color-base-60);
+  --color-orange: var(--color-base-60);
+  --color-yellow: var(--color-base-60);
+  --color-green: var(--color-base-60);
+  --color-cyan: var(--color-base-60);
+  --color-blue: var(--color-base-60);
+  --color-purple: var(--color-base-60);
+  --color-pink: var(--color-base-60);
+  --text-success: var(--text-normal);
+  --text-warning: var(--text-normal);
+  --text-error: var(--text-normal);
+  --background-modifier-error: var(--color-base-35);
+  --background-modifier-error-hover: var(--color-base-40);
+  --background-modifier-success: var(--color-base-35);
+}
+
+:root {
+   --input-focus-border-color: Highlight;
+   --input-focus-outline: 1px solid Canvas;
+   --input-unfocused-border-color: transparent;
+   --input-disabled-border-color: transparent;
+   --input-hover-border-color: var(--text-muted);
+   /* Default Input Variables for Root */
+}
+
+body {
+  --ribbon-background: var(--background-secondary);
+}
+
+/* Striker horizontal rule logo */
+body {
+  --striker-logo-size: 3rem;
+  --striker-logo-color: var(--text-normal);
+  --striker-logo-gap: 0.5rem;
+  --striker-logo-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14569 9117'%3E%3Cpath d='M5884.217,6427.542l-159.722,700.378l3200.478,-818.67l-1648.744,-912.87l-1392.013,1031.162Z'/%3E%3Cpath d='M9854.944,7801.276l-1889.74,-959.785l1313.995,-336.115l2579.821,1428.385l-2004.076,-132.485Z'/%3E%3Cpath d='M10372.133,6792.979l-1089.291,-1495.355l3384.23,1854.272l1901.314,1964.448l-4196.253,-2323.365Z'/%3E%3Cpath d='M11401.876,6141.918l1023.006,560.521l-1836.223,-3614.461l-2144.777,-1438.559l626.921,1868.799l2331.073,2623.701Z'/%3E%3Cpath d='M6324.272,3676.578l1035.807,1448.699l2436.06,1348.788l-1085.269,-1489.833l-2386.598,-1307.654Z'/%3E%3Cpath d='M5944.264,3151.609l4733.531,2593.574l-2271.001,-2556.089l-1773.34,-1221.656l-3577.17,-1967.438l2887.982,3151.609Z'/%3E%3Cpath d='M0,2387.981l5777.525,1001.525l1295.399,1811.77l-918.507,680.403l-6154.417,-3493.698Z'/%3E%3Cpath d='M3640.776,2737.169l-1134.872,-1252.824l1810.575,302.066l1163.36,1269.557l-1839.063,-318.799Z'/%3E%3C/svg%3E");
+}
+
+.markdown-rendered hr,
+.markdown-source-view .cm-line hr {
+  position: relative;
+  overflow: visible;
+  margin-block: 4em;
+  border: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--hr-color, var(--background-modifier-border)) 25%,
+    var(--hr-color, var(--background-modifier-border)) calc(50% - var(--striker-logo-size) / 2 - var(--striker-logo-gap)),
+    transparent calc(50% - var(--striker-logo-size) / 2 - var(--striker-logo-gap)),
+    transparent calc(50% + var(--striker-logo-size) / 2 + var(--striker-logo-gap)),
+    var(--hr-color, var(--background-modifier-border)) calc(50% + var(--striker-logo-size) / 2 + var(--striker-logo-gap)),
+    var(--hr-color, var(--background-modifier-border)) 75%,
+    transparent 100%
+  );
+}
+
+.markdown-rendered hr::after,
+.markdown-source-view .cm-line hr::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: content-box;
+  width: var(--striker-logo-size);
+  height: calc(var(--striker-logo-size) * 9117 / 14569);
+  padding: 0;
+  background: var(--striker-logo-color);
+  -webkit-mask: var(--striker-logo-image) center / contain no-repeat;
+  mask: var(--striker-logo-image) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Info callouts */
+.callout[data-callout="info"] {
+  --striker-info-color: #448aff;
+  --callout-radius: 16px;
+  --callout-border-width: 2px;
+  --callout-border-opacity: 1;
+  --callout-title-color: var(--striker-info-color);
+  border: 2px solid color-mix(in srgb, var(--striker-info-color) 50%, black);
+  border-radius: var(--callout-radius);
+}
+
+.callout[data-callout="info"] > .callout-title {
+  color: var(--striker-info-color);
+}
+
+/* Markdown emphasis */
+body {
+  --striker-italic-color: #78c8ff;
+  --striker-bold-color: #5A87FF;
+  --striker-bold-italic-color: #c77dff;
+}
+
+.markdown-rendered em,
+.markdown-source-view .cm-em {
+  color: var(--striker-italic-color);
+}
+
+.markdown-rendered strong,
+.markdown-source-view .cm-strong {
+  color: var(--striker-bold-color);
+}
+
+.markdown-rendered em strong,
+.markdown-rendered strong em,
+.markdown-source-view .cm-em.cm-strong,
+.markdown-source-view .cm-em .cm-strong,
+.markdown-source-view .cm-strong .cm-em {
+  color: var(--striker-bold-italic-color);
+}
+
+/* Text highlights */
+.markdown-rendered mark,
+.markdown-source-view .cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+}
+
+/* Mobile properties panel */
+.is-mobile .metadata-container {
+  margin-inline: 12px;
+  width: auto;
+}
+
+/* Mobile sidebar tab switcher */
+.is-mobile .workspace-drawer-tab-options-list {
+  /* Selected tab radius plus its inset from the menu edge */
+  border-radius: calc(20px + 8px);
+  corner-shape: squircle;
+}
+
+/* Note images */
+body {
+  --image-radius: 12px;
+}
+
+.markdown-rendered img,
+.markdown-source-view .image-embed img {
+  border-radius: var(--image-radius);
+}
+
+/* Striker heading ornaments */
+
+body {
+  --striker-h1-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2013H28L39%204H83L94%2013H159L170%204H214L225%2013H319%20M44%208H78%20M175%208H209%22%2F%3E%3Cpath%20d%3D%22M101%2013l6-5h35l6%205%20M116%204h17%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h1-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H64L76%2012H128L137%205H183L192%2012H244L256%203H319%20M82%208h39%20M199%208h39%22%2F%3E%3Cpath%20d%3D%22M146%209h28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+body {
+  --striker-h2-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2013H42L54%205H97L106%2013H217L229%205H262L274%2013H319%20M59%209h31%20M234%209h22%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h2-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H43L54%2011H90L101%203H212L224%2011H253L264%203H319%20M229%207h19%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+body {
+  --striker-h3-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2012H53L64%204H90L101%2012H200L208%206H250L260%2012H319%20M68%208h18%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h3-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H66L77%2010H106%20M117%203H234L245%2010H269L279%203H319%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+body {
+  --striker-h4-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2012H75L86%205H116%20M130%2012H250L259%206H279%20M288%2012h31%22%2F%3E%3Cpath%20d%3D%22M92%209h19%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h4-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H95L105%2010H129%20M140%203H269L278%209H300%20M308%203h11%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+body {
+  --striker-h5-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2012H58L68%206H88%20M99%2012H265L272%207H294%20M301%2012h18%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h5-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H49L58%209H77%20M88%203H247L256%209H279%20M291%203h28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+body {
+  --striker-h6-top: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%2012H39L48%207H65%20M77%2012H283%20M293%2012h26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --striker-h6-bottom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2016%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M1%203H35L44%208H61%20M72%203H265%20M276%203h43%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.markdown-rendered h1,
+.markdown-source-view .HyperMD-header-1 {
+  --striker-heading-top: var(--striker-h1-top);
+  --striker-heading-bottom: var(--striker-h1-bottom);
+  --striker-heading-size: 12px;
+  --striker-heading-strength: 0.85;
+}
+.markdown-rendered h2,
+.markdown-source-view .HyperMD-header-2 {
+  --striker-heading-top: var(--striker-h2-top);
+  --striker-heading-bottom: var(--striker-h2-bottom);
+  --striker-heading-size: 11px;
+  --striker-heading-strength: 0.75;
+}
+.markdown-rendered h3,
+.markdown-source-view .HyperMD-header-3 {
+  --striker-heading-top: var(--striker-h3-top);
+  --striker-heading-bottom: var(--striker-h3-bottom);
+  --striker-heading-size: 10px;
+  --striker-heading-strength: 0.65;
+}
+.markdown-rendered h4,
+.markdown-source-view .HyperMD-header-4 {
+  --striker-heading-top: var(--striker-h4-top);
+  --striker-heading-bottom: var(--striker-h4-bottom);
+  --striker-heading-size: 9px;
+  --striker-heading-strength: 0.55;
+}
+.markdown-rendered h5,
+.markdown-source-view .HyperMD-header-5 {
+  --striker-heading-top: var(--striker-h5-top);
+  --striker-heading-bottom: var(--striker-h5-bottom);
+  --striker-heading-size: 8px;
+  --striker-heading-strength: 0.48;
+}
+.markdown-rendered h6,
+.markdown-source-view .HyperMD-header-6 {
+  --striker-heading-top: var(--striker-h6-top);
+  --striker-heading-bottom: var(--striker-h6-bottom);
+  --striker-heading-size: 7px;
+  --striker-heading-strength: 0.42;
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view .HyperMD-header {
+  position: relative;
+  padding-block: calc(var(--striker-heading-size, 8px) + 4px);
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after,
+.markdown-source-view .HyperMD-header::before,
+.markdown-source-view .HyperMD-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--striker-heading-size, 8px);
+  background: var(--text-accent, var(--text-muted));
+  opacity: var(--striker-heading-strength, 0.5);
+  pointer-events: none;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.markdown-source-view .HyperMD-header::before {
+  top: 0;
+  -webkit-mask: var(--striker-heading-top) center / 100% 100% no-repeat;
+  mask: var(--striker-heading-top) center / 100% 100% no-repeat;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after,
+.markdown-source-view .HyperMD-header::after {
+  bottom: 0;
+  -webkit-mask: var(--striker-heading-bottom) center / 100% 100% no-repeat;
+  mask: var(--striker-heading-bottom) center / 100% 100% no-repeat;
 }
