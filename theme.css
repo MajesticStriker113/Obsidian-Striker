@@ -15,11 +15,120 @@
 	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
 }
 
+/* Give mobile menus an opaque surface and a subtle inset along the top. */
+.is-mobile .menu {
+  background: var(--background-primary);
+  border: 1px solid var(--color-base-20);
+  box-shadow: inset 0 2px 8px color-mix(in srgb, var(--background-modifier-box-shadow) 35%, transparent);
+}
+
+/* Match the space around the phone menu to the side inset. */
+body.is-phone .menu.mod-sheet {
+  --striker-sheet-inset: 16px;
+  --menu-divider-width: 1px;
+  --menu-padding: 0 var(--striker-sheet-inset) max(var(--striker-sheet-inset), var(--safe-area-inset-bottom, 0px));
+}
+
+body.is-phone .menu.mod-sheet .menu-grabber {
+  /* The handle and its margins together fill the top inset. */
+  height: 4px;
+  margin: calc((var(--striker-sheet-inset) - 4px) / 2) auto;
+}
+
+.is-mobile .menu .menu-item {
+  background-color: var(--color-base-10);
+  border-radius: 0;
+}
+
+@media all {
+  .is-mobile:not(.is-phone) .menu {
+    --menu-radius: 26px;
+    border-radius: 26px !important;
+  }
+
+  .is-mobile:not(.is-phone) .menu .menu-item:not(.menu-item + .menu-item) {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  .is-mobile:not(.is-phone) .menu .menu-item:not(:has(+ .menu-item)) {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+
+  .is-mobile:not(.is-phone) .menu .menu-item {
+    padding-block: calc(var(--size-4-1) + 3px) !important;
+  }
+}
+
+/* Separate mobile menu groups with space instead of a visible rule. */
+.is-mobile .menu .menu-separator {
+  height: 8px;
+  min-height: 8px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.is-mobile .menu .menu-item:not(.menu-item + .menu-item) {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.is-mobile .menu .menu-item:not(:has(+ .menu-item)) {
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.is-mobile .menu .menu-item:not(.is-disabled):active {
+  background-color: var(--color-base-20);
+}
+
+.theme-dark.is-mobile .menu .menu-item {
+  background-color: var(--color-base-20);
+}
+
+.theme-dark.is-mobile .menu .menu-item:not(.is-disabled):active {
+  background-color: var(--color-base-30);
+}
+
+@property --striker-menu-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --striker-menu-end-fade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes striker-menu-fade {
+  from { --striker-menu-fade: 0; }
+  to { --striker-menu-fade: 1; }
+}
+
+@keyframes striker-menu-end-fade {
+  from { --striker-menu-end-fade: 1; }
+  to { --striker-menu-end-fade: 0; }
+}
+
 /**************************************
 | TYPOGRAPHY
 /**************************************/
+/* Leave breathing room above and below desktop menu dividers. */
+body:not(.is-mobile) .menu .menu-separator {
+  height: 0;
+  min-height: 0;
+  margin-block: 6px;
+  border: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
 body {
-  --font-interface-theme: Avenir, "Avenir Next", "Helvetica Neue", sans-serif;
+	--font-interface-theme: Avenir, "Avenir Next", "Helvetica Neue", sans-serif;
   --font-text-theme: Avenir, "Avenir Next", "Helvetica Neue", sans-serif;
 }
 
@@ -161,6 +270,12 @@ body {
 /**************************************
 | MARKDOWN EMPHASIS AND HIGHLIGHTS
 /**************************************/
+/* Lift the inline code surface one shade in dark mode. */
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .markdown-source-view .cm-inline-code {
+  background-color: var(--color-base-20);
+}
+
 /* Markdown emphasis */
 body {
   --striker-italic-color: #78c8ff;
@@ -200,11 +315,219 @@ body.theme-light {
 /**************************************
 | MOBILE INTERFACE
 /**************************************/
+/* Large Striker watermark behind the new tab actions. */
+.empty-state::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 640px);
+  aspect-ratio: 14569 / 9117;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-base-05);
+  -webkit-mask: var(--striker-logo-image) center / contain no-repeat;
+  mask: var(--striker-logo-image) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.empty-state .empty-state-action-list {
+  position: relative;
+  z-index: 1;
+}
+
+/* A small bouncing Striker logo behind the actions. */
+.empty-state {
+  container-type: size;
+}
+
+@property --striker-bounce-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --striker-bounce-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --striker-bounce-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -10deg;
+}
+
+.empty-state::after {
+  --striker-bounce-size: 80px;
+  /* Support distances of the filled logo contour, rotated around the SVG center.
+     Generated by scripts/update-logo-collision.mjs. */
+  --striker-cos: cos(var(--striker-bounce-angle));
+  --striker-sin: sin(var(--striker-bounce-angle));
+  --striker-point-0-x: calc(var(--striker-bounce-size) * (-0.5 * var(--striker-cos) + 0.148982 * var(--striker-sin)));
+  --striker-point-0-y: calc(var(--striker-bounce-size) * (-0.5 * var(--striker-sin) - 0.148982 * var(--striker-cos)));
+  --striker-point-1-x: calc(var(--striker-bounce-size) * (-0.2902202 * var(--striker-cos) + 0.3128904 * var(--striker-sin)));
+  --striker-point-1-y: calc(var(--striker-bounce-size) * (-0.2902202 * var(--striker-sin) - 0.3128904 * var(--striker-cos)));
+  --striker-point-2-x: calc(var(--striker-bounce-size) * (0.0795799 * var(--striker-cos) + 0.1996774 * var(--striker-sin)));
+  --striker-point-2-y: calc(var(--striker-bounce-size) * (0.0795799 * var(--striker-sin) - 0.1996774 * var(--striker-cos)));
+  --striker-point-3-x: calc(var(--striker-bounce-size) * (0.226795 * var(--striker-cos) + 0.1009363 * var(--striker-sin)));
+  --striker-point-3-y: calc(var(--striker-bounce-size) * (0.226795 * var(--striker-sin) - 0.1009363 * var(--striker-cos)));
+  --striker-point-4-x: calc(var(--striker-bounce-size) * (0.4999572 * var(--striker-cos) - 0.3128454 * var(--striker-sin)));
+  --striker-point-4-y: calc(var(--striker-bounce-size) * (0.4999572 * var(--striker-sin) + 0.3128454 * var(--striker-cos)));
+  --striker-point-5-x: calc(var(--striker-bounce-size) * (-0.107077 * var(--striker-cos) - 0.1763621 * var(--striker-sin)));
+  --striker-point-5-y: calc(var(--striker-bounce-size) * (-0.107077 * var(--striker-sin) + 0.1763621 * var(--striker-cos)));
+  --striker-min-x: min(var(--striker-point-0-x), var(--striker-point-1-x), var(--striker-point-2-x), var(--striker-point-3-x), var(--striker-point-4-x), var(--striker-point-5-x));
+  --striker-max-x: max(var(--striker-point-0-x), var(--striker-point-1-x), var(--striker-point-2-x), var(--striker-point-3-x), var(--striker-point-4-x), var(--striker-point-5-x));
+  --striker-min-y: min(var(--striker-point-0-y), var(--striker-point-1-y), var(--striker-point-2-y), var(--striker-point-3-y), var(--striker-point-4-y), var(--striker-point-5-y));
+  --striker-max-y: max(var(--striker-point-0-y), var(--striker-point-1-y), var(--striker-point-2-y), var(--striker-point-3-y), var(--striker-point-4-y), var(--striker-point-5-y));
+  content: "";
+  position: absolute;
+  width: var(--striker-bounce-size);
+  aspect-ratio: 14569 / 9117;
+  left: calc(0px - var(--striker-min-x) + var(--striker-bounce-x) * (100% + var(--striker-min-x) - var(--striker-max-x)));
+  top: calc(0px - var(--striker-min-y) + var(--striker-bounce-y) * (100% + var(--striker-min-y) - var(--striker-max-y)));
+  transform: translate(-50%, -50%) rotate(var(--striker-bounce-angle));
+  background-color: var(--color-base-100);
+  -webkit-mask: var(--striker-logo-image) center / contain no-repeat;
+  mask: var(--striker-logo-image) center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@supports (left: calc(1px * abs(cos(10deg)))) and (animation-duration: calc(sqrt(tan(atan2(10px, 1px))) * 1ms)) {
+  .empty-state::after {
+    animation: striker-bounce-horizontal 1s linear infinite alternate,
+      striker-bounce-impact 3s linear infinite;
+    animation-duration:
+      calc(tan(atan2(calc(100cqw - var(--striker-bounce-size)), 1px)) * 12.5ms),
+      calc(sqrt(tan(atan2(100cqh, 1px))) * 110ms);
+  }
+}
+
+@keyframes striker-bounce-horizontal {
+  from { --striker-bounce-x: 0; }
+  to { --striker-bounce-x: 1; }
+}
+
+/* Gravity accelerates the fall. The first angled impact adds spin, followed
+   by a short second contact as the opposite end reaches the floor. */
+@keyframes striker-bounce-impact {
+  0% { --striker-bounce-y: 0.00000; --striker-bounce-angle: -10.000deg; }
+  4.2% { --striker-bounce-y: 0.01000; --striker-bounce-angle: -8.000deg; }
+  8.4% { --striker-bounce-y: 0.04000; --striker-bounce-angle: -6.000deg; }
+  12.6% { --striker-bounce-y: 0.09000; --striker-bounce-angle: -4.000deg; }
+  16.8% { --striker-bounce-y: 0.16000; --striker-bounce-angle: -2.000deg; }
+  21% { --striker-bounce-y: 0.25000; --striker-bounce-angle: 0.000deg; }
+  25.2% { --striker-bounce-y: 0.36000; --striker-bounce-angle: 2.000deg; }
+  29.4% { --striker-bounce-y: 0.49000; --striker-bounce-angle: 4.000deg; }
+  33.6% { --striker-bounce-y: 0.64000; --striker-bounce-angle: 6.000deg; }
+  37.8% { --striker-bounce-y: 0.81000; --striker-bounce-angle: 8.000deg; }
+  42% { --striker-bounce-y: 1.00000; --striker-bounce-angle: 10.000deg; }
+  43% { --striker-bounce-y: 0.96500; --striker-bounce-angle: 6.750deg; }
+  44% { --striker-bounce-y: 0.94000; --striker-bounce-angle: 3.500deg; }
+  45% { --striker-bounce-y: 0.92500; --striker-bounce-angle: 0.250deg; }
+  46% { --striker-bounce-y: 0.92000; --striker-bounce-angle: -3.000deg; }
+  47% { --striker-bounce-y: 0.92500; --striker-bounce-angle: -6.250deg; }
+  48% { --striker-bounce-y: 0.94000; --striker-bounce-angle: -9.500deg; }
+  49% { --striker-bounce-y: 0.96500; --striker-bounce-angle: -12.750deg; }
+  50% { --striker-bounce-y: 1.00000; --striker-bounce-angle: -16.000deg; }
+  54.167% { --striker-bounce-y: 0.84028; --striker-bounce-angle: -15.500deg; }
+  58.333% { --striker-bounce-y: 0.69444; --striker-bounce-angle: -15.000deg; }
+  62.5% { --striker-bounce-y: 0.56250; --striker-bounce-angle: -14.500deg; }
+  66.667% { --striker-bounce-y: 0.44444; --striker-bounce-angle: -14.000deg; }
+  70.833% { --striker-bounce-y: 0.34028; --striker-bounce-angle: -13.500deg; }
+  75% { --striker-bounce-y: 0.25000; --striker-bounce-angle: -13.000deg; }
+  79.167% { --striker-bounce-y: 0.17361; --striker-bounce-angle: -12.500deg; }
+  83.333% { --striker-bounce-y: 0.11111; --striker-bounce-angle: -12.000deg; }
+  87.5% { --striker-bounce-y: 0.06250; --striker-bounce-angle: -11.500deg; }
+  91.667% { --striker-bounce-y: 0.02778; --striker-bounce-angle: -11.000deg; }
+  95.833% { --striker-bounce-y: 0.00694; --striker-bounce-angle: -10.500deg; }
+  100% { --striker-bounce-y: 0.00000; --striker-bounce-angle: -10.000deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-state::after {
+    display: none;
+  }
+}
+
+/* New tab action buttons */
+.empty-state .empty-state-action,
+body.is-mobile .empty-state .empty-state-action {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  border: 1.5px solid var(--background-modifier-border);
+  background: var(--color-base-10);
+  border-radius: 999px;
+  corner-shape: superellipse(1.1);
+  box-shadow: none;
+}
+
+.empty-state .empty-state-action:not(.striker-addons-spawn-button) {
+  width: 12rem;
+}
+
+.empty-state .empty-state-action:hover,
+body.is-mobile .empty-state .empty-state-action:active {
+  background: var(--background-modifier-hover);
+}
+
+/* Arrange desktop actions in two columns. */
+body:not(.is-mobile) .empty-state .empty-state-action-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 12rem));
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, calc(24rem + 8px));
+  margin-inline: auto;
+}
+
+/* Center the new tab actions in the mobile view. */
+.is-mobile .empty-state .empty-state-action-list {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% - 24px));
+  margin: 0;
+  width: min(calc(100% - 32px), calc(24rem + 8px));
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 112px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 440px) {
+  .is-mobile .empty-state .empty-state-action-list {
+    width: calc(24rem + 8px);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Keep the mobile Graph View header transparent. */
+.is-mobile .workspace-leaf-content[data-type="graph"] .view-header {
+  background: transparent;
+  border-bottom: none;
+}
+
 /* Mobile properties panel */
 .is-mobile .metadata-container {
+  background-color: var(--color-base-20);
+  border-radius: 24px;
   margin-inline: 12px;
   margin-block-start: 12px;
   width: auto;
+}
+
+.theme-light.is-mobile .metadata-container {
+  background-color: var(--color-base-00);
 }
 
 /* Fade files only after scrolling beneath the mobile explorer header. */
@@ -220,7 +543,7 @@ body.theme-light {
     mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--striker-explorer-fade))), black 32px);
     animation: striker-explorer-fade linear both;
     animation-timeline: scroll(self block);
-    animation-range: 0px 1px;
+    animation-range: 0px 32px;
   }
 
   @keyframes striker-explorer-fade {
@@ -229,23 +552,100 @@ body.theme-light {
   }
 }
 
-/* Keep the floating navigation bar round with a subtle continuous curve. */
+/* Fade the iPad ribbon edges as its actions scroll. */
+@supports (animation-timeline: scroll(self block)) {
+  .is-mobile:not(.is-phone) .workspace-drawer-ribbon {
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--striker-menu-fade) * .5)), black 32px, black calc(100% - 32px), rgb(0 0 0 / calc(1 - var(--striker-menu-end-fade) * .5)));
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--striker-menu-fade) * .5)), black 32px, black calc(100% - 32px), rgb(0 0 0 / calc(1 - var(--striker-menu-end-fade) * .5)));
+    animation: striker-menu-fade linear both, striker-menu-end-fade linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range: 0px 32px, calc(100% - 32px) 100%;
+  }
+}
+
+/* Narrow desktop windows use the workspace ribbon. */
+@media (max-width: 900px) {
+  @supports (animation-timeline: scroll(self block)) {
+    body:not(.is-mobile) .workspace-ribbon {
+      overflow-y: auto;
+      mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--striker-menu-fade) * .5)), black 32px, black calc(100% - 32px), rgb(0 0 0 / calc(1 - var(--striker-menu-end-fade) * .5)));
+      -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--striker-menu-fade) * .5)), black 32px, black calc(100% - 32px), rgb(0 0 0 / calc(1 - var(--striker-menu-end-fade) * .5)));
+      animation: striker-menu-fade linear both, striker-menu-end-fade linear both;
+      animation-timeline: scroll(self block), scroll(self block);
+      animation-range: 0px 32px, calc(100% - 32px) 100%;
+    }
+  }
+}
+
+/* Use the same surface shade for the floating mobile controls. */
+body.is-phone:not(.has-native-chrome) {
+  --striker-mobile-control-bg: var(--background-primary);
+}
+
+body.theme-dark.is-phone:not(.has-native-chrome) {
+  --striker-mobile-control-bg: var(--color-base-20);
+}
+
+/* Keep the glass effect on its own layer so it follows the capsule outline. */
 body.is-phone:not(.has-native-chrome) .mobile-navbar {
   border: 1px solid var(--background-modifier-border);
   border-radius: 999px;
   corner-shape: superellipse(1.1);
-  /* Clip the blurred background to the same outline as the bar. */
-  clip-path: border-box;
+  clip-path: none;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.is-phone:not(.has-native-chrome) .mobile-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--striker-mobile-control-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  pointer-events: none;
+}
+
+/* Match the grouped header actions to the navbar capsule. */
+body.is-phone:not(.has-native-chrome) .view-header .view-actions {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 999px;
+  corner-shape: superellipse(1.1);
+  clip-path: none;
+}
+
+body.is-phone:not(.has-native-chrome) .view-header .view-actions::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--striker-mobile-control-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  pointer-events: none;
 }
 
 /* Match the editor toolbar capsule and its separate close button. */
 body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list {
+  background-color: var(--striker-mobile-control-bg);
   border-radius: 999px;
   corner-shape: superellipse(1.1);
   clip-path: border-box;
 }
 
 body.is-phone:not(.has-native-chrome) .mobile-toolbar-floating-options {
+  background-color: var(--striker-mobile-control-bg);
   box-sizing: border-box;
   border: 1px solid var(--background-modifier-border);
   aspect-ratio: 1;
@@ -260,10 +660,28 @@ body.theme-light.is-phone:not(.has-native-chrome) .mobile-toolbar-floating-optio
 }
 
 /* Mobile sidebar tab switcher */
+.is-mobile .workspace-drawer {
+  --striker-drawer-bar-radius: 40px;
+}
+
 .is-mobile .workspace-drawer-tab-options-list {
-  margin-block-start: 8px;
-  /* Selected tab radius plus its inset from the menu edge */
-  border-radius: calc(20px + 8px);
+  --striker-drawer-option-radius: 20px;
+  --striker-drawer-menu-padding: 8px;
+  box-sizing: border-box;
+  padding-block-start: var(--striker-drawer-menu-padding);
+  padding-inline: var(--striker-drawer-menu-padding);
+  border-radius: var(--striker-drawer-bar-radius);
+  corner-shape: squircle;
+}
+
+.is-mobile .workspace-drawer-active-tab-header {
+  border-radius: var(--striker-drawer-bar-radius);
+  corner-shape: squircle;
+}
+
+.is-mobile .workspace-drawer-tab-options-list .workspace-drawer-tab-option-item {
+  margin: 0;
+  border-radius: var(--striker-drawer-option-radius);
   corner-shape: squircle;
 }
 
@@ -283,6 +701,14 @@ body {
 /**************************************
 | MATH AND TABLES
 /**************************************/
+.theme-dark {
+  --table-border-color: var(--color-base-35);
+}
+
+.theme-light {
+  --table-border-color: var(--color-base-25);
+}
+
 /* Scroll display math in Reading view and Live Preview. */
 .markdown-rendered mjx-container[display="true"],
 .markdown-source-view .math-block mjx-container[display="true"] {
