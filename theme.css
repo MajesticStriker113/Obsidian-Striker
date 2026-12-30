@@ -578,11 +578,11 @@ body:not(.is-mobile) .empty-state .empty-state-action-list {
 }
 
 /* Use the same surface shade for the floating mobile controls. */
-body.is-phone:not(.has-native-chrome) {
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) {
   --striker-mobile-control-bg: var(--background-primary);
 }
 
-body.theme-dark.is-phone:not(.has-native-chrome) {
+body.theme-dark:is(.is-phone, .is-tablet):not(.has-native-chrome) {
   --striker-mobile-control-bg: var(--color-base-20);
 }
 
@@ -637,14 +637,29 @@ body.is-phone:not(.has-native-chrome) .view-header .view-actions::before {
 }
 
 /* Leave space between the editor toolbar and the on-screen keyboard. */
-body.is-phone:not(.has-native-chrome) .mobile-toolbar {
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar {
   translate: 0 -8px;
   align-items: center;
   gap: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Keep the keyboard spacer's layout space without painting over the note. */
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-spacer {
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
 }
 
 /* Match the editor toolbar capsule and its separate close button. */
-body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list {
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-list-container {
+  border-radius: 999px;
+  corner-shape: round;
+  overflow: visible;
+}
+
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-list {
   background-color: var(--striker-mobile-control-bg);
   border-radius: 999px;
   corner-shape: round;
@@ -655,23 +670,43 @@ body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list {
   padding-block: 0;
   clip-path: none;
   overflow-x: auto;
-  padding-inline: 11px;
-  scroll-padding-inline: 12px;
+  padding-inline: 8px;
+  scroll-padding-inline: 8px;
   align-items: center;
 }
 
-body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list .clickable-icon {
+/* Fit more actions on a portrait phone while keeping the bar scrollable. */
+body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list-container.mod-bar .mobile-toolbar-option {
+  flex: 1 0 36px;
+  min-width: 36px;
+}
+
+/* Keep the tablet bar compact and leave spare space before the close button. */
+body.is-tablet:not(.has-native-chrome, .has-leading-rail, .has-trailing-rail) .mobile-toolbar-options-list-container.mod-bar {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: calc(100% - 52px);
+  margin-inline-end: auto;
+}
+
+body.is-tablet:not(.has-native-chrome, .has-leading-rail, .has-trailing-rail) .mobile-toolbar-options-list-container.mod-bar .mobile-toolbar-option {
+  flex: 0 0 min(var(--toolbar-button-width), 52px);
+  width: min(var(--toolbar-button-width), 52px);
+  max-width: 52px;
+}
+
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-list .clickable-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list .mobile-toolbar-option.is-active::before {
-  inset: 7px 3px;
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-list .mobile-toolbar-option.is-active::before {
+  inset: 7px 1px;
 }
 
-body.is-phone:not(.has-native-chrome) .mobile-toolbar-floating-options {
+body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-floating-options {
   background-color: var(--striker-mobile-control-bg);
   box-sizing: border-box;
   border: 1.5px solid var(--background-modifier-border);
@@ -689,11 +724,11 @@ body.is-phone:not(.has-native-chrome) .mobile-toolbar-floating-options {
 }
 
 body.theme-light.is-phone:not(.has-native-chrome) .mobile-navbar,
-body.theme-light.is-phone:not(.has-native-chrome) .mobile-toolbar-floating-options {
+body.theme-light:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-floating-options {
   border-color: white;
 }
 
-body.theme-light.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list {
+body.theme-light:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-list {
   border-color: white;
 }
 
