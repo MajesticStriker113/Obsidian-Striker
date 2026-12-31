@@ -475,6 +475,18 @@ body.is-mobile .empty-state .empty-state-action:active {
   background: var(--background-modifier-hover);
 }
 
+/* Keep desktop actions opaque while the logos move behind them. */
+body:not(.is-mobile) .empty-state .empty-state-action {
+  background: var(--color-base-10) !important;
+  border-radius: 999px !important;
+  corner-shape: superellipse(1.1) !important;
+  box-shadow: none;
+}
+
+body:not(.is-mobile) .empty-state .empty-state-action:hover {
+  background: color-mix(in srgb, var(--color-base-10), var(--text-normal) 7%) !important;
+}
+
 /* Arrange desktop actions in two columns. */
 body:not(.is-mobile) .empty-state .empty-state-action-list {
   display: grid;
@@ -586,63 +598,22 @@ body.theme-dark:is(.is-phone, .is-tablet):not(.has-native-chrome) {
   --striker-mobile-control-bg: var(--color-base-20);
 }
 
-/* Keep the glass effect on its own layer so it follows the capsule outline. */
-body.is-phone:not(.has-native-chrome) .mobile-navbar {
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 999px;
-  corner-shape: superellipse(1.1);
-  clip-path: none;
-  isolation: isolate;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-body.is-phone:not(.has-native-chrome) .mobile-navbar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background: var(--striker-mobile-control-bg);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  pointer-events: none;
-}
-
-/* Match the grouped header actions to the navbar capsule. */
-body.is-phone:not(.has-native-chrome) .view-header .view-actions {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-radius: 999px;
-  corner-shape: superellipse(1.1);
-  clip-path: none;
-}
-
-body.is-phone:not(.has-native-chrome) .view-header .view-actions::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background: var(--striker-mobile-control-bg);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  pointer-events: none;
-}
-
 /* Leave space between the editor toolbar and the on-screen keyboard. */
 body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar {
-  translate: 0 -8px;
+  --striker-toolbar-gap: 8px;
+  translate: 0 calc(-1 * var(--striker-toolbar-gap));
   align-items: center;
-  gap: 8px;
   background: transparent;
   box-shadow: none;
+}
+
+body:is(.is-phone, .is-tablet):not(.has-native-chrome, .has-leading-rail, .has-trailing-rail) .mobile-toolbar {
+  top: calc(100vh - var(--keyboard-height, 0px) - 44px);
+}
+
+body:is(.is-phone, .is-tablet):not(.has-native-chrome, .has-leading-rail, .has-trailing-rail) .mobile-toolbar-options-container {
+  margin-block: 0;
+  gap: var(--striker-toolbar-gap, 8px);
 }
 
 /* Keep the keyboard spacer's layout space without painting over the note. */
@@ -675,10 +646,10 @@ body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-options-l
   align-items: center;
 }
 
-/* Fit more actions on a portrait phone while keeping the bar scrollable. */
+/* Keep phone actions comfortably spaced, including in longer tool lists. */
 body.is-phone:not(.has-native-chrome) .mobile-toolbar-options-list-container.mod-bar .mobile-toolbar-option {
-  flex: 1 0 36px;
-  min-width: 36px;
+  flex: 1 0 42px;
+  min-width: 42px;
 }
 
 /* Keep the tablet bar compact and leave spare space before the close button. */
@@ -723,7 +694,6 @@ body:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-floating-
   flex: 0 0 44px;
 }
 
-body.theme-light.is-phone:not(.has-native-chrome) .mobile-navbar,
 body.theme-light:is(.is-phone, .is-tablet):not(.has-native-chrome) .mobile-toolbar-floating-options {
   border-color: white;
 }
